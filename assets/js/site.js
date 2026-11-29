@@ -2,12 +2,14 @@
   'use strict';
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const motion = document.querySelector('.motion-toggle');
   const label = document.querySelector('[data-motion-label]');
   let paused = false;
   try { paused = localStorage.getItem('perspective-motion') === 'paused'; } catch {}
   const animations = new Set();
   const canMove = () => !paused && !reduced.matches && !document.hidden;
+  const emitSound = kind => window.dispatchEvent(new CustomEvent('grok:sound', { detail: { kind } }));
   const animate = (el, frames, options) => {
     if (!el?.animate || !canMove()) return;
     const a = el.animate(frames, { duration: 1000, easing: 'cubic-bezier(.22,.75,.2,1)', ...options });
@@ -33,50 +35,86 @@
   reduced.addEventListener?.('change', updateMotion);
   updateMotion();
   document.querySelector('[data-year]')?.replaceChildren(String(new Date().getFullYear()));
+
+  // Email copy with visible confirmation pill and screen-reader announcement.
   const status = document.querySelector('[data-copy-status]');
   document.querySelectorAll('[data-copy-email]').forEach(button => {
     if (!navigator.clipboard?.writeText) return;
     const emailLink = button.closest('.email-options').querySelector('a');
     const address = emailLink.getAttribute('href').slice(7);
     button.hidden = false;
+    let resetTimer = 0;
     button.addEventListener('click', async () => {
       button.disabled = true;
+      clearTimeout(resetTimer);
       try {
         await navigator.clipboard.writeText(address);
-        status.textContent = 'Email copied: ' + address;
+        if (status) status.textContent = 'Email copied: ' + address;
         button.setAttribute('aria-label', 'Email copied');
+        button.classList.add('is-copied');
+        emitSound('copy');
       } catch {
         const range = document.createRange(); range.selectNodeContents(emailLink);
         const selection = getSelection(); selection?.removeAllRanges(); selection?.addRange(range);
-        status.textContent = 'The email address is selected. Copy it or use the email link.';
+        if (status) status.textContent = 'The email address is selected. Copy it or use the email link.';
       } finally {
         button.disabled = false;
-        setTimeout(() => button.setAttribute('aria-label', 'Copy email address'), 3000);
+        resetTimer = setTimeout(() => {
+          button.classList.remove('is-copied');
+          button.setAttribute('aria-label', 'Copy email address');
+        }, 2600);
       }
     });
   });
+
+  // Mobile header menu enhancement (works natively without JS via <details>).
+  document.querySelectorAll('.mobile-menu').forEach(menu => {
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
+    document.addEventListener('click', event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus({ preventScroll: true });
+      }
+    });
+  });
+
+  // Scene tracking, header scroll glass, and top reading-progress hairline.
   const sections = [...document.querySelectorAll('section[data-scene]')];
   const sceneLinks = [...document.querySelectorAll('.scene-nav a')];
   const header = document.querySelector('.site-header');
+  const progressBar = document.createElement('div');
+  progressBar.className = 'scroll-progress';
+  progressBar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(progressBar);
+
   let frame = 0;
   const updateScene = () => {
     frame = 0;
     header?.classList.toggle('is-scrolled', scrollY > 50);
-    let active = 0;
-    sections.forEach((section, index) => {
-      if (section.getBoundingClientRect().top <= innerHeight * .46) active = index;
-    });
-    const name = sections[active]?.dataset.scene || 'arrival';
-    if (root.dataset.scene !== name) root.dataset.scene = name;
-    sceneLinks.forEach((link, i) => {
-      if (i === active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const ratio = Math.max(0, Math.min(1, scrollY / maxScroll));
+    progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    progressBar.classList.toggle('is-active', scrollY > 24);
+    if (sections.length) {
+      let active = 0;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= innerHeight * .46) active = index;
+      });
+      const name = sections[active]?.dataset.scene || 'arrival';
+      if (root.dataset.scene !== name) root.dataset.scene = name;
+      sceneLinks.forEach((link, i) => {
+        if (i === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
   };
   const requestScene = () => { if (!frame) frame = requestAnimationFrame(updateScene); };
   addEventListener('scroll', requestScene, { passive: true });
-  addEventListener('resize', requestScene);
+  addEventListener('resize', requestScene, { passive: true });
   updateScene();
+
+  // Direct service hash links & accordion polish.
   const openHash = () => {
     if (!location.hash.startsWith('#service-')) return;
     const row = document.getElementById(location.hash.slice(1));
@@ -85,24 +123,127 @@
   openHash(); addEventListener('hashchange', openHash);
   document.querySelectorAll('.index-row').forEach(row => {
     row.addEventListener('toggle', () => {
-      if (row.open) animate(row.querySelector('.row-body'), [{ opacity: .2, transform: 'translateY(-7px)' }, { opacity: 1, transform: 'none' }], { duration: 500 });
+      if (row.open) {
+        animate(row.querySelector('.row-body'), [{ opacity: .2, transform: 'translateY(-7px)' }, { opacity: 1, transform: 'none' }], { duration: 480 });
+        emitSound('tick');
+        window.grokExperience?.pulse?.();
+      }
       requestScene();
       window.grokExperience?.refresh?.();
     });
   });
-  if (typeof IntersectionObserver === 'function') {
+
+  // Service-page FAQ smooth reveal & optional sound tick.
+  document.querySelectorAll('.service-faq details').forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        const answer = item.querySelector('p');
+        if (answer) animate(answer, [{ opacity: .2, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 420 });
+      }
+    });
+  });
+
+  // Flicker-free progressive reveals.
+  const revealTargets = [...document.querySelectorAll('.perception-copy,.practice-intro,.work-heading,.project-preview,.project-meta,.contact-content,.ai-playground,.credibility-strip,.service-card,.comparison-card,.pricing-step')];
+  if (typeof IntersectionObserver === 'function' && revealTargets.length) {
+    revealTargets.forEach(el => {
+      el.setAttribute('data-reveal', el.matches('.project-preview') ? 'window' : 'up');
+      const rect = el.getBoundingClientRect();
+      if (rect.top < innerHeight * .95) el.classList.add('is-revealed');
+    });
+    root.classList.add('js-reveal');
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const el = entry.target;
-      observer.unobserve(el);
-      if (el.matches('.project-preview')) {
-        animate(el, [{ clipPath: 'inset(10% 8% round 48px)', transform: 'perspective(1400px) rotateY(-5deg) scale(.95)', opacity: .75 }, { clipPath: 'inset(0 round 0)', transform: 'none', opacity: 1 }], { duration: 1450 });
-      } else {
-        animate(el, [{ opacity: .18, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 1000 });
-      }
-    }), { threshold: .12 });
-    document.querySelectorAll('.perception-copy,.practice-intro,.work-heading,.project-preview,.project-meta,.contact-content').forEach(el => observer.observe(el));
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    }), { threshold: .1, rootMargin: '0px 0px -4% 0px' });
+    revealTargets.forEach(el => { if (!el.classList.contains('is-revealed')) observer.observe(el); });
   }
+
+  // Gentle count-in for verified credibility metrics (21 years, 99.99%).
+  const counters = [...document.querySelectorAll('[data-count]')];
+  if (typeof IntersectionObserver === 'function' && counters.length) {
+    const countObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      countObserver.unobserve(el);
+      if (!canMove()) return;
+      const end = Number(el.dataset.count);
+      const decimals = Number(el.dataset.decimals || 0);
+      const start = decimals ? end - .8 : 0;
+      const duration = 620;
+      const t0 = performance.now();
+      const step = now => {
+        if (!canMove()) { el.textContent = end.toFixed(decimals); return; }
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = (start + (end - start) * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = end.toFixed(decimals);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: .15 });
+    counters.forEach(el => countObserver.observe(el));
+  }
+
+  // Interactive "Imagine Your Private AI" Scenario Playground.
+  document.querySelectorAll('[data-playground]').forEach(playground => {
+    const tabs = [...playground.querySelectorAll('[role="tab"]')];
+    const panels = [...playground.querySelectorAll('[role="tabpanel"]')];
+    if (!tabs.length || !panels.length) return;
+    const activate = (tab, userInitiated = false) => {
+      const targetId = tab.getAttribute('aria-controls');
+      tabs.forEach(t => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach(panel => {
+        const match = panel.id === targetId;
+        panel.hidden = !match;
+        if (match && userInitiated) {
+          animate(panel, [{ opacity: .25, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420 });
+        }
+      });
+      if (userInitiated) {
+        emitSound('tick');
+        const layerSpec = (tab.dataset.layers || '').split(',').filter(Boolean).map(Number);
+        if (layerSpec.length) window.grokExperience?.highlight?.(layerSpec);
+        window.grokExperience?.pulse?.();
+      }
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab, true));
+      tab.addEventListener('keydown', event => {
+        let next = -1;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          tabs[next].focus();
+          activate(tabs[next], true);
+        }
+      });
+    });
+    playground.addEventListener('pointerleave', () => window.grokExperience?.highlight?.([]));
+  });
+
+  // Playful cursor-glancing eyes on the smiling conversation card.
+  document.querySelectorAll('.conversation-note').forEach(card => {
+    const eyes = card.querySelector('.smile-eyes');
+    if (!eyes) return;
+    card.addEventListener('pointermove', event => {
+      if (!fine.matches || !canMove() || event.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - .5) * 2));
+      const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - .5) * 2));
+      eyes.style.transform = `translate(${(nx * 2.1).toFixed(2)}px, ${(ny * 1.6).toFixed(2)}px)`;
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => { eyes.style.transform = ''; });
+  });
+
   if (!location.hash) document.querySelectorAll('h1>span').forEach((el, index) => animate(el, [{ opacity: 0, transform: 'translateY(25px)' }, { opacity: 1, transform: 'none' }], { duration: 1200, delay: index * 140, fill: 'backwards' }));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { animations.forEach(a => a.cancel()); animations.clear(); }

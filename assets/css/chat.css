@@ -19,6 +19,8 @@
 }
 .bubble svg { width: 56px; height: 56px; }
 .bubble-icon--logo { transition: transform .25s ease, opacity .18s; }
+.bubble-icon--logo .smile-eye { transform-box: fill-box; transform-origin: center; animation: grok-launcher-blink 6.4s ease-in-out infinite; }
+@keyframes grok-launcher-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
 .bubble-icon--close { background: #355f95; }
 .bubble-icon--close svg { width: 22px; height: 22px; }
 .grok-chat-label {

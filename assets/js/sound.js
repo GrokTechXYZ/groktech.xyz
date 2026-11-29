@@ -14,15 +14,16 @@
     work: [146.832, 195.998, 246.942],
     contact: [146.832, 184.997, 220]
   };
-  const peak = .018;
-  const attack = .8;
-  const hold = .45;
-  const decay = 1.8;
+  const peak = .042;
+  const attack = .75;
+  const hold = .5;
+  const decay = 2.0;
   const duration = attack + hold + decay;
-  const settleDelay = 200;
+  const settleDelay = 180;
   const readScene = () => Object.prototype.hasOwnProperty.call(chords, root.dataset.scene) ? root.dataset.scene : 'arrival';
   let enabled = false;
   let context = null;
+  let filter = null;
   let voices = [];
   let envelope = null;
   let generation = 0;
@@ -36,7 +37,7 @@
   const updateButton = () => {
     label.textContent = enabled ? 'Sound on' : 'Sound off';
     button.setAttribute('aria-pressed', String(enabled));
-    button.title = enabled ? 'Turn scene sound off' : 'Turn on quiet scene chords';
+    button.title = enabled ? 'Turn scene sound off' : 'Turn on warm scene chords & chimes';
   };
   const clearPending = () => {
     clearTimeout(settleTimer);
@@ -48,14 +49,16 @@
     clearTimeout(endTimer);
     endTimer = 0;
     const now = context?.currentTime || 0;
-    voices.forEach(({ oscillator, gain }) => {
+    voices.forEach(({ osc, overtone, gain, overGain }) => {
       try {
         gain.gain.cancelScheduledValues(now);
         gain.gain.setValueAtTime(0, now);
-        oscillator.stop();
+        overGain.gain.cancelScheduledValues(now);
+        overGain.gain.setValueAtTime(0, now);
+        osc.stop();
+        overtone.stop();
       } catch {}
-      try { oscillator.disconnect(); } catch {}
-      try { gain.disconnect(); } catch {}
+      try { osc.disconnect(); overtone.disconnect(); gain.disconnect(); overGain.disconnect(); } catch {}
     });
     voices = [];
     envelope = null;
@@ -67,9 +70,21 @@
     silence();
     const previous = context;
     context = null;
+    filter = null;
     try { Promise.resolve(previous?.close()).catch(() => {}); } catch {}
     updateButton();
     if (failed) button.title = 'Sound could not start. You can try again.';
+  };
+  const ensureFilter = () => {
+    if (!context) return null;
+    if (!filter) {
+      filter = context.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1450, context.currentTime);
+      filter.Q.setValueAtTime(.7, context.currentTime);
+      filter.connect(context.destination);
+    }
+    return filter;
   };
   const levelAt = now => {
     if (!envelope) return 0;
@@ -87,29 +102,42 @@
     const now = context.currentTime;
     const frequencies = chords[name];
     const from = levelAt(now);
+    const bus = ensureFilter();
     clearTimeout(endTimer);
 
     if (!voices.length) {
-      frequencies.forEach(frequency => {
-        const oscillator = context.createOscillator();
+      frequencies.forEach((frequency, idx) => {
+        const osc = context.createOscillator();
+        const overtone = context.createOscillator();
         const gain = context.createGain();
-        const voice = { oscillator, gain, from: frequency, to: frequency, start: now };
+        const overGain = context.createGain();
+        const voice = { osc, overtone, gain, overGain, from: frequency, to: frequency, start: now };
         voices.push(voice);
-        oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(frequency, now);
+        osc.type = 'sine';
+        overtone.type = 'triangle';
+        overtone.detune.setValueAtTime(idx % 2 ? 2.4 : -2.4, now);
+        osc.frequency.setValueAtTime(frequency, now);
+        overtone.frequency.setValueAtTime(frequency * 2, now);
         gain.gain.setValueAtTime(0, now);
-        oscillator.connect(gain);
-        gain.connect(context.destination);
-        oscillator.start(now);
+        overGain.gain.setValueAtTime(0, now);
+        osc.connect(gain);
+        overtone.connect(overGain);
+        gain.connect(bus);
+        overGain.connect(bus);
+        osc.start(now);
+        overtone.start(now);
       });
     }
 
-    // Retune the same three voices, so a quick scene change cannot stack chords.
+    // Retune the same three warm voices so quick scene changes blend instead of stacking.
     voices.forEach((voice, index) => {
       const frequency = frequencyAt(voice, now);
-      voice.oscillator.frequency.cancelScheduledValues(now);
-      voice.oscillator.frequency.setValueAtTime(frequency, now);
-      voice.oscillator.frequency.linearRampToValueAtTime(frequencies[index], now + attack);
+      voice.osc.frequency.cancelScheduledValues(now);
+      voice.osc.frequency.setValueAtTime(frequency, now);
+      voice.osc.frequency.linearRampToValueAtTime(frequencies[index], now + attack);
+      voice.overtone.frequency.cancelScheduledValues(now);
+      voice.overtone.frequency.setValueAtTime(frequency * 2, now);
+      voice.overtone.frequency.linearRampToValueAtTime(frequencies[index] * 2, now + attack);
       voice.from = frequency;
       voice.to = frequencies[index];
       voice.start = now;
@@ -118,12 +146,46 @@
       voice.gain.gain.linearRampToValueAtTime(peak, now + attack);
       voice.gain.gain.setValueAtTime(peak, now + attack + hold);
       voice.gain.gain.linearRampToValueAtTime(0, now + duration);
+      voice.overGain.gain.cancelScheduledValues(now);
+      voice.overGain.gain.setValueAtTime(from * .16, now);
+      voice.overGain.gain.linearRampToValueAtTime(peak * .16, now + attack);
+      voice.overGain.gain.setValueAtTime(peak * .16, now + attack + hold);
+      voice.overGain.gain.linearRampToValueAtTime(0, now + duration);
     });
     envelope = { start: now, from };
     lastPlayed = name;
-    // The audio envelope reaches zero independently of timer throttling.
     endTimer = setTimeout(silence, duration * 1000 + 80);
   };
+
+  // Tactile opt-in micro-chimes for UI interactions (alignment, drawers, copy).
+  const chime = (notes, step = .065, vol = .032, decayTime = .42) => {
+    if (!enabled || document.hidden || context?.state !== 'running') return;
+    const bus = ensureFilter();
+    const now = context.currentTime;
+    notes.forEach((freq, i) => {
+      const t = now + i * step;
+      const osc = context.createOscillator();
+      const gain = context.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(.0001, t);
+      gain.gain.exponentialRampToValueAtTime(vol, t + .018);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + decayTime);
+      osc.connect(gain);
+      gain.connect(bus);
+      osc.start(t);
+      osc.stop(t + decayTime + .03);
+      osc.onended = () => { try { osc.disconnect(); gain.disconnect(); } catch {} };
+    });
+  };
+
+  window.addEventListener('grok:sound', event => {
+    const kind = event?.detail?.kind;
+    if (kind === 'align') chime([440, 587.33, 659.25], .07, .034, .75);
+    else if (kind === 'tick') chime([523.25], 0, .022, .16);
+    else if (kind === 'copy') chime([587.33, 880], .06, .03, .28);
+  });
+
   const playPending = async () => {
     const next = pendingScene;
     pendingScene = null;
@@ -171,9 +233,9 @@
     lastPlayed = null;
     updateButton();
     try {
-      // Context creation and resume happen only after the visitor's click.
       const audio = new AudioContext();
       context = audio;
+      filter = null;
       if (audio.state !== 'running') await audio.resume();
       if (document.hidden) {
         try { await audio.suspend(); } catch {}

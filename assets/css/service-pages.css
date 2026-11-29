@@ -1,13 +1,16 @@
 /* The same paper, type and palette, with room for practical service details. */
 .service-page { background: var(--paper); }
-.service-page .site-header { background: #f7f6f1f5; border-bottom-color: var(--line); }
-.service-main { max-width: 1480px; padding-top: 135px; }
+.service-page .site-header { background: #f7f6f1eb; backdrop-filter: blur(16px); border-bottom-color: var(--line); }
+.service-main { max-width: 1480px; padding-top: 135px; position: relative; z-index: 1; }
+.service-hero { padding-block: 75px 90px; position: relative; }
+.service-motif { position: absolute; top: 8px; right: 0; width: clamp(240px, 28vw, 420px); height: auto; pointer-events: none; opacity: .72; z-index: -1; }
+@media(max-width:960px) { .service-motif { opacity: .28; width: 220px; top: -10px; } }
+@media(forced-colors:active) { .service-motif { display: none; } }
 .breadcrumbs { color: var(--muted); font-size: 13px; line-height: 1.7; }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px 12px; list-style: none; margin: 0; padding: 0; }
 .breadcrumbs li + li::before { content: '/'; margin-right: 12px; color: var(--gold); }
 .breadcrumbs a { display: inline-block; padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
 .breadcrumbs li[aria-current] { padding-block: 10px; }
-.service-hero { padding-block: 75px 90px; }
 .service-hero > .eyebrow, .section-heading > .eyebrow, .service-contact .eyebrow { color: var(--gold); margin-bottom: 28px; }
 .service-page h1 { max-width: 1060px; font-size: clamp(52px, 6.6vw, 98px); line-height: 1.07; letter-spacing: -.055em; font-weight: 380; }
 .service-page h1 em { font-size: 1.04em; line-height: inherit; letter-spacing: -.035em; }
@@ -35,8 +38,8 @@
 .service-copy .text-link { margin-block: 12px 25px; }
 .service-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 45px; }
 .service-cards-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.service-card { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); padding: 32px 26px; background: #fff5; transition: border-color .25s; }
-.service-card:hover { border-color: var(--gold); }
+.service-card { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); border-radius: 4px 20px 4px 4px; padding: 32px 26px; background: #fbfaf6e6; box-shadow: 0 10px 30px #23343c08; transition: border-color .28s, transform .35s var(--ease), box-shadow .35s; }
+.service-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 18px 42px #23343c14; }
 .service-card .eyebrow { color: var(--gold); font-size: 11px; }
 .service-card h3 { font-size: 27px; font-weight: 400; line-height: 1.25; letter-spacing: -.03em; margin-top: 26px; }
 .service-card p { font-size: 16px; color: var(--muted); margin-block: 20px 30px; }
@@ -45,13 +48,50 @@
 .process-list li { counter-increment: step; position: relative; padding-left: 45px; }
 .process-list li + li { margin-top: 35px; }
 .process-list li::before { content: '0' counter(step); position: absolute; left: 0; top: 4px; color: var(--gold); font-size: 12px; }
-.service-faq details { border-bottom: 1px solid var(--line); }
-.service-faq summary { cursor: pointer; padding-block: 22px; font-size: 16px; line-height: 1.5; }
-.service-faq details:first-child summary { padding-top: 0; }
-.service-faq p { font-size: 16px; color: var(--muted); line-height: 1.8; padding-bottom: 25px; }
-.service-contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 9%; padding-block: 75px; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
-.service-contact .service-actions { margin-bottom: 25px; }
-.service-copy .service-contact-note { font-size: 13px; color: var(--muted); margin-top: 25px; }
+
+/* Sleek +/- animated FAQ accordions matching the homepage Practice drawers. */
+.service-faq details { border-top: 1px solid var(--line); position: relative; }
+.service-faq details:last-child { border-bottom: 1px solid var(--line); }
+.service-faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; font-size: 17px; line-height: 1.5; font-weight: 450; color: var(--ink); transition: color .25s; }
+.service-faq summary::-webkit-details-marker { display: none; }
+.service-faq summary::after { content: '+'; font-size: 22px; font-weight: 300; color: var(--gold); flex: none; transition: transform .35s var(--ease); }
+.service-faq details[open] summary { color: var(--gold); }
+.service-faq details[open] summary::after { transform: rotate(45deg); }
+.service-faq summary:hover { color: var(--blue); }
+.service-faq p { font-size: 16px; color: #4f606a; line-height: 1.8; padding: 0 28px 25px 0; }
+
+/* Visual comparison & transparent 3-part pricing cards on Sovereign AI. */
+.comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.comparison-card { border: 1px solid #67798636; border-radius: 4px 22px 4px 4px; padding: 28px 26px; background: #fbfaf6f0; box-shadow: 0 14px 36px #23343c0a; display: flex; flex-direction: column; gap: 14px; }
+.comparison-card.is-hosted { background: linear-gradient(160deg, #f8f9fbf2 0%, #f5f2eaf0 100%); }
+.comparison-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.comparison-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue-bright); }
+.comparison-card h3 { font-size: 24px; font-weight: 400; letter-spacing: -.03em; margin: 0; }
+.comparison-card p { font-size: 15px; color: #4f606a; line-height: 1.7; }
+.comparison-points { list-style: none; margin: 6px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.comparison-points li { font-size: 14px; color: var(--ink); line-height: 1.55; padding-left: 16px; position: relative; }
+.comparison-points li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-bright); }
+
+.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 34px; }
+.pricing-step { border: 1px solid #67798633; border-radius: 4px 18px 4px 4px; padding: 22px 20px; background: #fbfaf6ee; display: flex; flex-direction: column; gap: 8px; position: relative; }
+.pricing-step::before { content: ''; position: absolute; top: -1px; left: 20px; width: 34px; height: 2px; background: var(--gold-bright); }
+.pricing-step.is-fixed::before { background: var(--blue-bright); }
+.pricing-step .step-tag { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.pricing-step.is-fixed .step-tag { color: var(--blue-bright); }
+.pricing-step strong { font-size: 19px; font-weight: 450; letter-spacing: -.02em; color: var(--ink); }
+.pricing-step span:last-child { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+.owned-callout { margin-top: 26px; padding: 22px 24px; border-left: 2px solid var(--blue-bright); background: linear-gradient(90deg, #e9f1fa88 0%, transparent 100%); border-radius: 0 10px 10px 0; }
+.owned-callout strong { display: block; font-family: Instrument, 'Instrument Fallback', Georgia, serif; font-style: italic; font-size: 28px; font-weight: 400; color: var(--blue); line-height: 1.1; margin-bottom: 8px; }
+.owned-callout p { font-size: 15px; color: #3d4f59; line-height: 1.7; }
+
+.service-contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .85fr); gap: clamp(38px, 7vw, 100px); align-items: center; padding-block: 75px; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
+.service-contact .service-actions { margin-bottom: 22px; }
+.service-contact .email-options { margin-top: 8px; }
+.service-copy .service-contact-note { font-size: 13px; color: var(--muted); margin-top: 22px; }
+@media(max-width:900px) {
+  .comparison-grid, .pricing-grid { grid-template-columns: 1fr; }
+}
 .related-services { display: flex; flex-wrap: wrap; gap: 10px 35px; border-top: 1px solid var(--line); padding-block: 25px 60px; }
 .related-services a { display: flex; gap: 18px; align-items: center; min-height: 44px; color: var(--blue); font-size: 14px; }
 .related-services a:hover { color: var(--gold); }
