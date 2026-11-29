@@ -12,7 +12,8 @@
 @media(prefers-reduced-motion:no-preference){
   html.js-reveal:not(.motion-paused) [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .85s var(--ease),transform .95s var(--ease)}
   html.js-reveal:not(.motion-paused) [data-reveal="window"]{opacity:.4;clip-path:inset(8% 6% round 40px);transform:perspective(1400px) rotateY(-4deg) scale(.96);transition:opacity 1.1s var(--ease),clip-path 1.25s var(--ease),transform 1.25s var(--ease)}
-  html.js-reveal [data-reveal].is-revealed{opacity:1;clip-path:inset(0 round 0);transform:none}
+  html.js-reveal [data-reveal].is-revealed{opacity:1;transform:none}
+  html.js-reveal [data-reveal="window"].is-revealed{clip-path:inset(0 round 0)}
 }
 /* Animated equalizer bars when opt-in scene sound is playing. */
 .sound-bars{display:none;align-items:flex-end;gap:2px;height:14px;width:14px;justify-content:center}
