@@ -144,7 +144,7 @@
   });
 
   // Flicker-free progressive reveals.
-  const revealTargets = [...document.querySelectorAll('.perception-copy,.practice-intro,.work-heading,.project-preview,.project-meta,.contact-content,.ai-playground,.credibility-strip,.service-card,.comparison-card,.pricing-step')];
+  const revealTargets = [...document.querySelectorAll('.perception-copy,.practice-intro,.work-heading,.project-preview,.project-meta,.contact-content,.ai-playground,.obstacle-strip,.blueprint-builder,.credibility-strip,.service-card,.comparison-card,.pricing-step,.risk-strip')];
   if (typeof IntersectionObserver === 'function' && revealTargets.length) {
     revealTargets.forEach(el => {
       el.setAttribute('data-reveal', el.matches('.project-preview') ? 'window' : 'up');
@@ -228,6 +228,156 @@
       });
     });
     playground.addEventListener('pointerleave', () => window.grokExperience?.highlight?.([]));
+  });
+
+  // Interactive Free Private AI Blueprint Builder (zero-obligation software lead magnet).
+  document.querySelectorAll('[data-blueprint]').forEach(builder => {
+    const state = { who: 'solo', job: 'docs', place: 'onsite', privacy: 'standard' };
+    const titleEl = builder.querySelector('[data-bp-title]');
+    const badgeEl = builder.querySelector('[data-bp-badge]');
+    const summaryEl = builder.querySelector('[data-bp-summary]');
+    const listEl = builder.querySelector('[data-bp-list]');
+    const sendEl = builder.querySelector('[data-bp-send]');
+    const copyBtn = builder.querySelector('[data-bp-copy]');
+    const labels = {
+      who: { solo: 'Individual setup', team: 'Small team (2 to 15 people)', org: 'Larger or technical team' },
+      job: { docs: 'Search & summarize private files', writing: 'Writing, research & daily work', workflows: 'Code & connected workflows' },
+      place: { onsite: 'At my home or workplace', hosted: 'Hosted in your data center', unsure: 'Help me choose on-premises vs. hosted' },
+      privacy: { standard: 'Everyday privacy', strict: 'Confidential client or regulated files' }
+    };
+
+    const compose = () => {
+      const hosted = state.place === 'hosted';
+      const strict = state.privacy === 'strict';
+      const multi = state.who !== 'solo';
+      let title = 'Quiet On-Premises Personal AI Setup';
+      let badge = 'On-premises';
+      let layers = [0, 2];
+
+      if (strict && multi) {
+        title = hosted ? 'Isolated Hosted AI Enclave for Your Team' : 'Segmented On-Premises AI Enclave';
+        badge = hosted ? 'Isolated hosted' : 'Local enclave';
+        layers = [0, 1, 2];
+      } else if (multi) {
+        title = hosted ? 'Dedicated Team AI in My Data Center' : 'Shared Office Private AI Server';
+        badge = hosted ? 'Hosted compute' : 'Office hardware';
+        layers = [0, 1, 2];
+      } else if (strict) {
+        title = hosted ? 'Private Hosted AI with Strict Access Boundaries' : 'Private Local Enclave for Sensitive Files';
+        badge = hosted ? 'Private hosted' : 'Local-first';
+        layers = [0, 1, 2];
+      } else if (hosted) {
+        title = 'Personal AI Hosted in My Data Center';
+        badge = 'Hosted compute';
+        layers = [0, 1, 2];
+      } else if (state.job === 'workflows') {
+        title = 'Local AI + Connected Workflow Workstation';
+        badge = 'AI + automation';
+        layers = [0, 1, 2];
+      }
+
+      const placeText = state.place === 'onsite'
+        ? 'Equipment sits at your location with local-first processing and no ongoing hosting charge from me.'
+        : state.place === 'hosted'
+          ? 'Your customer-owned hardware runs in my data center with private remote access and zero noise or heat in your space.'
+          : 'We compare on-premises vs. hosted options side by side before you approve a single dollar of hardware.';
+
+      const jobText = state.job === 'docs'
+        ? 'Configured around the folders and PDFs you choose to index, with clear ways to verify answers against source files.'
+        : state.job === 'workflows'
+          ? 'Wired cleanly into the scripts, APIs or repeated handoffs you want to streamline, with explicit human approval steps.'
+          : 'Tuned for fast daily drafting, brainstorming, notes and research without feeding third-party cloud platforms.';
+
+      const summary = `${placeText} ${jobText}`;
+
+      const items = [
+        multi
+          ? 'Right-sized multi-user hardware quote approved upfront (you own the machine outright)'
+          : 'Right-sized, quiet hardware quote approved upfront (you own the machine outright)',
+        strict
+          ? 'Documented data boundaries, access controls, backup plan and external services disabled unless approved'
+          : 'Complete fixed-price installation, model setup and access configuration around your daily work',
+        multi
+          ? 'Live acceptance test on your real team tasks plus hands-on staff training and clean-exit documentation'
+          : 'Live acceptance test on your real tasks plus personal hands-on training and clean-exit documentation'
+      ];
+
+      return { title, badge, summary, items, layers };
+    };
+
+    const formatPlain = data => [
+      `Private AI Blueprint (${data.title})`,
+      `- Users: ${labels.who[state.who]}`,
+      `- Primary work: ${labels.job[state.job]}`,
+      `- Location: ${labels.place[state.place]}`,
+      `- Data control: ${labels.privacy[state.privacy]}`,
+      '',
+      'Starting scope:',
+      ...data.items.map(item => `- ${item}`)
+    ].join('\n');
+
+    let latestPlain = '';
+    const render = (userTriggered = false) => {
+      const data = compose();
+      latestPlain = formatPlain(data);
+      if (titleEl) titleEl.textContent = data.title;
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (summaryEl) summaryEl.textContent = data.summary;
+      if (listEl) {
+        listEl.replaceChildren(...data.items.map(text => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          return li;
+        }));
+      }
+      if (sendEl) {
+        const subject = encodeURIComponent(`Private AI Blueprint: ${data.title}`);
+        const body = encodeURIComponent(`Hi,\n\nHere is the starting blueprint I put together on groktech.xyz:\n\n${latestPlain}\n\nHere is a bit more about what I want AI to help with:\n`);
+        sendEl.href = `mailto:contact@groktech.xyz?subject=${subject}&body=${body}`;
+      }
+      if (userTriggered) {
+        emitSound('tick');
+        window.grokExperience?.highlight?.(data.layers);
+        window.grokExperience?.pulse?.();
+        const card = builder.querySelector('.bp-result');
+        if (card) animate(card, [{ opacity: .65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 320 });
+      }
+    };
+
+    builder.querySelectorAll('[data-bp-group]').forEach(group => {
+      const key = group.dataset.bpGroup;
+      const buttons = [...group.querySelectorAll('button[data-bp-value]')];
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state[key] = btn.dataset.bpValue;
+          buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          render(true);
+        });
+      });
+    });
+
+    if (copyBtn && navigator.clipboard?.writeText) {
+      let resetTimer = 0;
+      copyBtn.addEventListener('click', async () => {
+        clearTimeout(resetTimer);
+        try {
+          await navigator.clipboard.writeText(latestPlain);
+          copyBtn.classList.add('is-copied');
+          copyBtn.textContent = 'Blueprint copied ✓';
+          if (status) status.textContent = 'Private AI blueprint copied to clipboard.';
+          emitSound('copy');
+          resetTimer = setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.textContent = 'Copy blueprint';
+          }, 2600);
+        } catch {}
+      });
+    } else if (copyBtn) {
+      copyBtn.hidden = true;
+    }
+
+    builder.addEventListener('pointerleave', () => window.grokExperience?.highlight?.([]));
+    render(false);
   });
 
   // Playful cursor-glancing eyes on the smiling conversation card.

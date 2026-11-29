@@ -85,6 +85,23 @@
 .owned-callout strong { display: block; font-family: Instrument, 'Instrument Fallback', Georgia, serif; font-style: italic; font-size: 28px; font-weight: 400; color: var(--blue); line-height: 1.1; margin-bottom: 8px; }
 .owned-callout p { font-size: 15px; color: #3d4f59; line-height: 1.7; }
 
+/* Value Stack & Structural Risk-Reversal blocks (Grand Slam Offer clarity). */
+.value-stack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.value-stack li { padding: 22px 20px; border: 1px solid #67798633; border-radius: 4px 16px 4px 4px; background: #fbfaf6ee; display: flex; flex-direction: column; gap: 7px; }
+.value-stack li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.value-stack .vs-num { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.value-stack strong { font-size: 18px; font-weight: 450; color: var(--ink); letter-spacing: -.015em; }
+.value-stack span:last-child { font-size: 14px; color: #4f606a; line-height: 1.65; }
+
+.risk-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; padding: 24px; border: 1px solid #875e293d; border-radius: 4px 20px 4px 4px; background: linear-gradient(150deg, #fbf9f3f2 0%, #f4f7fbf0 100%); }
+.risk-item { display: flex; flex-direction: column; gap: 6px; }
+.risk-item .risk-kicker { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-bright); font-weight: 500; }
+.risk-item strong { font-size: 16px; font-weight: 500; color: var(--ink); }
+.risk-item p { font-size: 13px; color: #4f606a; line-height: 1.6; }
+@media(max-width:900px) {
+  .value-stack, .risk-strip { grid-template-columns: 1fr; }
+}
+
 .service-contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .85fr); gap: clamp(38px, 7vw, 100px); align-items: center; padding-block: 75px; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
 .service-contact .service-actions { margin-bottom: 22px; }
 .service-contact .email-options { margin-top: 8px; }

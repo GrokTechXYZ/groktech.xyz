@@ -1,8 +1,8 @@
 /* A first line connects the site's point of view to a real conversation. */
-.hero-aside { max-width: 520px; }
-.chat-thought { margin-top: 18px; color: var(--ink); font-size: 17px; }
+.hero-aside { max-width: 580px; }
+.chat-thought { margin-top: 16px; color: var(--ink); font-size: 17px; }
 .chat-thought em { font-size: 25px; color: var(--blue); }
-.hero-actions { flex-direction: row; align-items: center; gap: 23px; margin-top: 13px; }
+.hero-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 13px; }
 .hero-actions .chat-link { flex: none; gap: 23px; }
 .chat-link svg { width: 25px; height: 25px; }
 .conversation-alternatives { display: flex; flex-direction: column; align-items: flex-start; }
@@ -11,7 +11,10 @@
 .booking-link:hover { color: var(--gold); }
 .conversation-alternatives .email-options { gap: 4px; min-height: 32px; }
 .chat-route { margin-top: 9px; color: var(--muted); font-size: 12px; }
-.hero { min-height: 880px; }
+.hero { min-height: 820px; padding-top: 120px; }
+.hero-composition { padding-top: 34px; }
+.hero-aside { margin-top: 24px; }
+.hero-foot { min-height: 64px; margin-top: 20px; }
 .contact { height: auto; min-height: max(850px, 100svh); max-height: none; padding-bottom: 110px; }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, .8fr); gap: clamp(42px, 7vw, 110px); align-items: center; margin-block: auto; padding-top: 75px; padding-bottom: 35px; }
 .contact-content { margin: 0; max-width: none; }
@@ -42,12 +45,14 @@
 .conversation-invite:hover .invitation-smile, .conversation-invite:focus-visible .invitation-smile { transform: translateY(-2px) rotate(-8deg) scale(1.04); }
 .conversation-footnote { margin-top: 19px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .conversation-footnote [data-chat-corner] { display: block; margin-bottom: 8px; }
-@media(min-width:1600px) { .hero-aside { max-width: 650px; } .hero-actions { max-width: 520px; } }
+@media(min-width:1600px) { .hero-aside { max-width: 680px; } .hero-actions { max-width: 640px; } }
 @media(max-height:800px) and (min-width:901px) { .hero { min-height: 820px; } .hero-aside { margin-top: 20px; } .chat-thought { margin-top: 12px; } }
 @media(max-width:1000px) and (min-width:761px) { .contact-layout { gap: 32px; grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr); } .contact h2 { font-size: 7.7vw; } .conversation-note { padding-inline: 23px; } }
 @media(max-width:760px) {
-  .hero { min-height: 880px; }
-  .hero-aside { margin-top: 33px; }
+  .hero { min-height: 860px; padding-top: 112px; }
+  .hero-composition { padding-top: 44px; }
+  .hero-aside { margin-top: 28px; }
+  .hero-foot { min-height: 70px; margin-top: 22px; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 10px; }
   .hero-actions .chat-link { min-height: 50px; }
   .conversation-alternatives { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0 15px; }
