@@ -244,3 +244,7 @@ html[data-scene="contact"]{--atmo-a:#f4dec0c7;--atmo-b:#d5e4f5a8;--atmo-c:#f8f5e
 @media(forced-colors:active){
   .obstacle-card,.blueprint-builder,.bp-choice,.bp-result,.bp-copy{border-color:CanvasText}
 }
+
+/* One plain statement of the offer under each expressive heading. */
+#main .plain-line{max-width:460px;margin-top:16px;font-size:17px;font-weight:500;line-height:1.5;color:var(--ink)}
+@media(max-width:760px){#main .plain-line{margin-top:13px;font-size:16px}}

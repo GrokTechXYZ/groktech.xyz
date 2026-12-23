@@ -242,78 +242,75 @@
     const labels = {
       who: { solo: 'Individual setup', team: 'Small team (2 to 15 people)', org: 'Larger or technical team' },
       job: { docs: 'Search & summarize private files', writing: 'Writing, research & daily work', workflows: 'Code & connected workflows' },
-      place: { onsite: 'At my home or workplace', hosted: 'Hosted in your data center', unsure: 'Help me choose on-premises vs. hosted' },
+      place: { onsite: 'At my home or workplace', hosted: 'Hosted in the GrokTech data center', unsure: 'Not decided yet' },
       privacy: { standard: 'Everyday privacy', strict: 'Confidential client or regulated files' }
     };
 
-    const compose = () => {
-      const hosted = state.place === 'hosted';
-      const strict = state.privacy === 'strict';
-      const multi = state.who !== 'solo';
-      let title = 'Quiet On-Premises Personal AI Setup';
-      let badge = 'On-premises';
-      let layers = [0, 2];
-
-      if (strict && multi) {
-        title = hosted ? 'Isolated Hosted AI Enclave for Your Team' : 'Segmented On-Premises AI Enclave';
-        badge = hosted ? 'Isolated hosted' : 'Local enclave';
-        layers = [0, 1, 2];
-      } else if (multi) {
-        title = hosted ? 'Dedicated Team AI in My Data Center' : 'Shared Office Private AI Server';
-        badge = hosted ? 'Hosted compute' : 'Office hardware';
-        layers = [0, 1, 2];
-      } else if (strict) {
-        title = hosted ? 'Private Hosted AI with Strict Access Boundaries' : 'Private Local Enclave for Sensitive Files';
-        badge = hosted ? 'Private hosted' : 'Local-first';
-        layers = [0, 1, 2];
-      } else if (hosted) {
-        title = 'Personal AI Hosted in My Data Center';
-        badge = 'Hosted compute';
-        layers = [0, 1, 2];
-      } else if (state.job === 'workflows') {
-        title = 'Local AI + Connected Workflow Workstation';
-        badge = 'AI + automation';
-        layers = [0, 1, 2];
+    // Every answer changes the result. Package prices match the published offer.
+    const plan = {
+      who: {
+        solo: { name: 'Personal AI', layers: [0, 2], hardware: 'One quiet machine sized for one person.', training: 'One-on-one sessions using your own tasks.' },
+        team: { name: 'Small-team AI', layers: [0, 1, 2], hardware: 'One shared system sized for 2 to 15 people.', training: 'Group sessions built around the tasks your team repeats.' },
+        org: { name: 'Larger-team AI', layers: [0, 1, 2], hardware: 'A dedicated server sized for your user count, with redundancy scoped if you need it.', training: 'Sessions by role, plus handover documentation for whoever administers it.' }
+      },
+      job: {
+        docs: { name: 'document search', first: 'Search and summarize the folders and PDFs you choose, with sources you can check.', next: 'Pick a folder of typical files and three questions you want answered from it.' },
+        writing: { name: 'writing and research', first: 'Draft, edit and research with your own notes and examples as the guide.', next: 'Pick three pieces of recent writing and one task that eats up your week.' },
+        workflows: { name: 'connected workflows', first: 'Connect one repeated task to your existing tools, with a person approving each action.', next: 'Write down one repeated task, step by step, and the tools it touches.' }
+      },
+      place: {
+        onsite: { name: 'at your place', badge: 'On-premises', text: 'Installed at your home or office, with no hosting charge from me.' },
+        hosted: { name: 'hosted by GrokTech', badge: 'Hosted', text: 'Your hardware runs in the GrokTech data center with private remote access. Hosting is a separate monthly charge.' },
+        unsure: { name: 'location to be decided', badge: 'Location open', text: 'We compare your place and the GrokTech data center on cost, noise, power and access before you buy anything.' }
+      },
+      privacy: {
+        standard: 'Processing starts local. Any outside service stays off until you approve it.',
+        strict: 'Outside services off, access limited by person, and written records of where files, logs and backups live.'
       }
+    };
 
-      const placeText = state.place === 'onsite'
-        ? 'Equipment sits at your location with local-first processing and no ongoing hosting charge from me.'
-        : state.place === 'hosted'
-          ? 'Your customer-owned hardware runs in my data center with private remote access and zero noise or heat in your space.'
-          : 'We compare on-premises vs. hosted options side by side before you approve a single dollar of hardware.';
+    const packageFor = () => {
+      if (state.who === 'solo') return 'the Launch package, from $12,000 for setup and training.';
+      if (state.who === 'team') return 'the Launch package, from $12,000 for up to five users, or Scale, from $28,000 for a bigger team.';
+      if (state.privacy === 'strict' || state.job === 'workflows') return 'a comparison of Scale, from $28,000, and Sovereign, from $50,000 with redundant hardware and deeper integration.';
+      return 'the Scale package, from $28,000 for setup and training.';
+    };
 
-      const jobText = state.job === 'docs'
-        ? 'Configured around the folders and PDFs you choose to index, with clear ways to verify answers against source files.'
-        : state.job === 'workflows'
-          ? 'Wired cleanly into the scripts, APIs or repeated handoffs you want to streamline, with explicit human approval steps.'
-          : 'Tuned for fast daily drafting, brainstorming, notes and research without feeding third-party cloud platforms.';
-
-      const summary = `${placeText} ${jobText}`;
-
-      const items = [
-        multi
-          ? 'Right-sized multi-user hardware quote approved upfront (you own the machine outright)'
-          : 'Right-sized, quiet hardware quote approved upfront (you own the machine outright)',
-        strict
-          ? 'Documented data boundaries, access controls, backup plan and external services disabled unless approved'
-          : 'Complete fixed-price installation, model setup and access configuration around your daily work',
-        multi
-          ? 'Live acceptance test on your real team tasks plus hands-on staff training and clean-exit documentation'
-          : 'Live acceptance test on your real tasks plus personal hands-on training and clean-exit documentation'
-      ];
-
-      return { title, badge, summary, items, layers };
+    const compose = () => {
+      const who = plan.who[state.who];
+      const job = plan.job[state.job];
+      const place = plan.place[state.place];
+      return {
+        title: `${who.name} for ${job.name}, ${place.name}`,
+        badge: state.privacy === 'strict' ? `${place.badge} / Confidential` : place.badge,
+        summary: `Best starting point: ${packageFor()} Hardware is quoted separately.`,
+        layers: who.layers,
+        items: [
+          `Hardware: ${who.hardware} You approve the quote and own it outright.`,
+          `Location: ${place.text}`,
+          `First job: ${job.first}`,
+          `Data: ${plan.privacy[state.privacy]}`,
+          `Training: ${who.training}`,
+          `Next step: ${job.next}`
+        ]
+      };
     };
 
     const formatPlain = data => [
-      `Private AI Blueprint (${data.title})`,
-      `- Users: ${labels.who[state.who]}`,
-      `- Primary work: ${labels.job[state.job]}`,
-      `- Location: ${labels.place[state.place]}`,
-      `- Data control: ${labels.privacy[state.privacy]}`,
+      'Private AI Blueprint',
+      data.title,
       '',
-      'Starting scope:',
-      ...data.items.map(item => `- ${item}`)
+      'Your answers',
+      `- Users: ${labels.who[state.who]}`,
+      `- Main job: ${labels.job[state.job]}`,
+      `- Location: ${labels.place[state.place]}`,
+      `- Data: ${labels.privacy[state.privacy]}`,
+      '',
+      'Your plan',
+      data.summary,
+      ...data.items.map(item => `- ${item}`),
+      '',
+      'Talk it through: https://calendly.com/groktech or contact@groktech.xyz'
     ].join('\n');
 
     let latestPlain = '';
@@ -356,24 +353,39 @@
       });
     });
 
-    if (copyBtn && navigator.clipboard?.writeText) {
+    // The Clipboard API can be missing or refused, so fall back to a selection copy.
+    const copyText = async text => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.readOnly = true;
+        field.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        field.remove();
+        copyBtn.focus({ preventScroll: true });
+        return copied;
+      }
+    };
+    if (copyBtn) {
       let resetTimer = 0;
       copyBtn.addEventListener('click', async () => {
         clearTimeout(resetTimer);
-        try {
-          await navigator.clipboard.writeText(latestPlain);
-          copyBtn.classList.add('is-copied');
-          copyBtn.textContent = 'Blueprint copied ✓';
-          if (status) status.textContent = 'Private AI blueprint copied to clipboard.';
-          emitSound('copy');
-          resetTimer = setTimeout(() => {
-            copyBtn.classList.remove('is-copied');
-            copyBtn.textContent = 'Copy blueprint';
-          }, 2600);
-        } catch {}
+        const copied = await copyText(latestPlain);
+        copyBtn.classList.toggle('is-copied', copied);
+        copyBtn.textContent = copied ? 'Blueprint copied ✓' : 'Copy failed. Try email.';
+        if (status) status.textContent = copied ? 'Private AI blueprint copied to clipboard.' : 'Copy failed. Use the email link to send the blueprint instead.';
+        if (copied) emitSound('copy');
+        resetTimer = setTimeout(() => {
+          copyBtn.classList.remove('is-copied');
+          copyBtn.textContent = 'Copy blueprint';
+        }, 2600);
       });
-    } else if (copyBtn) {
-      copyBtn.hidden = true;
     }
 
     builder.addEventListener('pointerleave', () => window.grokExperience?.highlight?.([]));
