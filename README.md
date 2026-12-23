@@ -1,6 +1,6 @@
 # GrokTech / Parallax
 
-A continuous spatial experience for an independent, hands-on technologist. The primary offer is sovereign AI: customer-owned compute installed on-premises or hosted in the owner's data center, fixed-price setup and user training, and optional monthly support and security maintenance. The page connects that offer to a whole-system perspective, broader IT services, public contributions and a direct invitation. GrokTech is the public identity. No personal aliases, employment chronology or life story.
+A continuous spatial experience for an independent, hands-on technologist. The primary offer is sovereign AI: customer-owned compute installed on-premises or hosted in the owner's rented data center rack, fixed-price setup and user training, and optional monthly support and security maintenance. The page connects that offer to a whole-system perspective, broader IT services, public contributions and a direct invitation. GrokTech is the public identity. No personal aliases, employment chronology or life story.
 
 ## Design
 
@@ -34,7 +34,7 @@ Tezos Systems was built for the community. Its image shows the Valley theme with
 
 The opening leads with “Your AI. Your hardware.” and “Someone local to call.” Its main link opens the sovereign AI service page; booking at https://calendly.com/groktech and email at contact@groktech.xyz remain visible alternatives in the opening and at the end. The closing note, “The next line is yours,” points to the same smiling launcher. Optional clipboard controls announce success or select the email when automatic copy fails. Service details remain native, keyboard-accessible disclosures with direct hash links.
 
-Hardware is quoted separately from the fixed project fee for installation and user training. Hosting has its own recurring infrastructure and maintenance charge, independent of optional user support. Monthly support and a higher-tier SLA are scoped and priced by agreement. Do not invent published prices, coverage hours, response targets, resolution guarantees or future uptime commitments. Distinguish a response from a resolution and user training from model fine-tuning. Describe sovereignty through equipment ownership, data locations, administration, approved external services, export and exit arrangements, without claiming universal offline operation or absolute security.
+Hardware is quoted separately from the fixed project fee for installation and user training. Hosting runs $750 to $2,950 a month by server size, power and redundancy, including infrastructure maintenance, independent of optional user support. It is a rented rack in a professional data center: do not claim to own or operate the facility. Monthly support and a higher-tier SLA are scoped and priced by agreement. Do not invent published prices, coverage hours, response targets, resolution guarantees or future uptime commitments. Distinguish a response from a resolution and user training from model fine-tuning. Describe sovereignty through equipment ownership, data locations, administration, approved external services, export and exit arrangements, without claiming universal offline operation or absolute security.
 
 The social preview is `assets/og-sovereign-ai.jpg`, rendered at 1200 by 630 from `assets/og-sovereign-ai.svg`. The vector source outlines the existing Archivo and Instrument Serif fonts; `scripts/social-card.html` displays that source for inspection. Keep the artwork wording aligned with the main offer.
 
@@ -82,7 +82,7 @@ The site changes are the website portion of local discovery. Google account owne
 
 Suggested Business Profile description, to review and paste after eligibility and verification are established:
 
-> GrokTech provides private AI installation, training and support for individuals, businesses and corporate teams in Longwood and Central Florida. Based in Wekiwa Springs, I source customer-owned hardware, install it on-premises or host it in my data center, and teach you how to use it. Setup and training have a fixed project price; hardware, hosting and optional monthly care are quoted separately. I also work across infrastructure, software integrations and automation. You work directly with the person doing the work.
+> GrokTech provides private AI installation, training and support for individuals, businesses and corporate teams in Longwood and Central Florida. Based in Wekiwa Springs, I source customer-owned hardware, install it on-premises or host it in my data center rack, and teach you how to use it. Setup and training have a fixed project price; hardware, hosting and optional monthly care are quoted separately. I also work across infrastructure, software integrations and automation. You work directly with the person doing the work.
 
 Official guidance checked October 13, 2026:
 
