@@ -242,7 +242,7 @@
     const labels = {
       who: { solo: 'Individual setup', team: 'Small team (2 to 15 people)', org: 'Larger or technical team' },
       job: { docs: 'Search & summarize private files', writing: 'Writing, research & daily work', workflows: 'Code & connected workflows' },
-      place: { onsite: 'At my home or workplace', hosted: 'Hosted in the GrokTech data center rack', unsure: 'Not decided yet' },
+      place: { onsite: 'At my home or workplace', hosted: 'Hosted in a professional data center', unsure: 'Not decided yet' },
       privacy: { standard: 'Everyday privacy', strict: 'Confidential client or regulated files' }
     };
 
@@ -260,8 +260,8 @@
       },
       place: {
         onsite: { name: 'at your place', badge: 'On-premises', text: 'Installed at your home or office, with no hosting charge from me.' },
-        hosted: { name: 'hosted by GrokTech', badge: 'Hosted', text: 'Your hardware runs in the GrokTech rack in a professional data center, with private remote access. Hosting runs $750 to $2,950 a month.' },
-        unsure: { name: 'location to be decided', badge: 'Location open', text: 'We compare your place and the GrokTech data center rack on cost, noise, power and access before you buy anything.' }
+        hosted: { name: 'in a data center', badge: 'Hosted', text: 'Your hardware runs in a professional data center with physical security, fire suppression and a backup generator, plus private remote access. Hosting runs $1,500 to $2,950 a month.' },
+        unsure: { name: 'location to be decided', badge: 'Location open', text: 'We compare your place and a professional data center on cost, noise, power and access before you buy anything.' }
       },
       privacy: {
         standard: 'Processing starts local. Any outside service stays off until you approve it.',
