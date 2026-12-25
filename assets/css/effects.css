@@ -4,8 +4,8 @@
 .index-row summary::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--ease)}.index-row[open] summary::before,.index-row summary:hover::before,.index-row summary:focus-visible::before{transform:scaleX(1);transform-origin:left}.index-row h3{transition:color .35s,transform .5s var(--ease)}.index-row summary:hover h3{color:var(--gold);transform:translateX(4px)}
 .project-preview::after{content:'';position:absolute;inset:0;border:1px solid #e7c99577;pointer-events:none;opacity:0;transition:opacity .5s}.project-preview:hover::after{opacity:1}.project-preview{transition:transform .7s var(--ease),box-shadow .7s var(--ease)}.project-preview:hover{transform:translateY(-4px);box-shadow:0 34px 86px #23343c26}.copy-email:active{transform:translateY(1px)}
 .motion-paused *, .motion-paused *::before,.motion-paused *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.motion-paused{scroll-behavior:auto!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.perception-stage,.practice-intro{position:relative;top:auto}.perception{height:auto;min-height:850px}}
-@media(forced-colors:active){.atmosphere,#experience-canvas,.experience-fallback{display:none}.primary-link{border:1px solid ButtonText}.index-row,.credibility-strip{border-color:CanvasText}.scene-nav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.perception-stage,.practice-intro{position:relative;top:auto}.perception{height:auto;min-height:0}}
+@media(forced-colors:active){.atmosphere,#experience-canvas{display:none}.primary-link{border:1px solid ButtonText}.index-row,.credibility-strip{border-color:CanvasText}.scene-nav{display:none}}
 .scene-nav a:focus-visible span{opacity:1}
 .experience-controls:not(:has(button:not([hidden]))){display:none}
 /* Flicker-free progressive reveal: content stays visible without JS or under reduced motion. */

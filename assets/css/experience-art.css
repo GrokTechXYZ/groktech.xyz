@@ -10,30 +10,9 @@
   opacity:0;
   transition:opacity 1s ease;
 }
-.experience-ready #experience-canvas {
-  opacity:1;
-}
-.experience-ready .experience-fallback {
-  opacity:0;
-}
-.motion-paused #experience-canvas {
-  opacity:0;
-  transition:none;
-}
-.motion-paused .experience-fallback {
-  opacity:.45;
-  transition:none;
-}
-@media(prefers-reduced-motion:reduce) {
-  #experience-canvas, .experience-ready #experience-canvas {
-    opacity:0;
-    transition:none;
-  }
-  .experience-fallback, .experience-ready .experience-fallback {
-    opacity:.45;
-    transition:none;
-  }
-}
+.experience-ready #experience-canvas { opacity:1; }
+/* Paused and reduced motion keep the picture and drop the movement. */
+.motion-paused #experience-canvas { transition:none; }
 /* PARALLAX: a quiet optical window, held in relation to the copy. */
 .sculpture-caption { top:80%;right:10%;font-size:12px;max-width:270px;line-height:1.7; }
 .project-preview { border-color:#74899745;box-shadow:0 24px 64px #31485816; }
@@ -58,5 +37,4 @@
 .layer-labels span:nth-child(1) { color:#875e29; }
 .layer-labels span:nth-child(2) { color:#4f6672; }
 .layer-labels span:nth-child(3) { color:#355f95; }
-.motion-paused .layer-labels { display:none; }
-@media (prefers-reduced-motion:reduce), (forced-colors:active), (max-width:760px) { .layer-labels { display:none; } }
+@media (forced-colors:active) { .layer-labels { display:none; } }
