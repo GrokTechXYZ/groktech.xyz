@@ -10,7 +10,9 @@ When the planes align at Perception, the grok definition (1961 Heinlein, 2021 Gr
 
 Transitions have explicit thresholds near section boundaries. Long reading sections hold a composed state. A single object carries across every scene rather than replacing one decorative effect with another. The same rounded aperture opens into the actual project previews. Focusing or hovering a service softly emphasizes its corresponding hardware, network or software plane. Native scrolling controls the camera. Fine-pointer movement introduces a slight change of viewpoint, then all drawing stops when settled. No scroll capture, timeline, autoplay loop or required interaction.
 
-The bright ivory, slate, blue and champagne palette, typography and business details stay consistent with the published site. The canvas stays beneath readable content. A matching SVG aperture remains when JavaScript or canvas is unavailable. A persistent manual pause and OS reduced motion replace the moving canvas with a quiet static engraving, so a project-bound frame cannot remain over unrelated copy. Re-enabling motion refreshes layout measurements before revealing the canvas. Resizing and disclosures also refresh section measurements.
+The visual system lives in `assets/css/refresh.css`, loaded last on every page. Navy frames each page, white and mist carry the reading, cobalt marks actions and amber is kept for the main action. Headings are bold Archivo with an Instrument Serif accent. Labels stay at 13px or larger. Full-width bands use an outward shadow clipped to the section, so no wrapper elements are needed.
+
+The canvas is visible only behind Perception. The opening, Practice, Work and contact sit on solid grounds, and the layer labels are hidden. A persistent manual pause and OS reduced motion replace the moving canvas with a quiet static engraving. Re-enabling motion refreshes layout measurements before revealing the canvas. Resizing and disclosures also refresh section measurements.
 
 Sound remains optional and off on load. The existing original synthesized chords are enabled only by an explicit click and stop when the tab is hidden. The artwork does not require sound.
 
@@ -64,7 +66,7 @@ The homepage and service navigation connect five static pages, all editable dire
 - `/services/software-integrations/`: custom software, APIs, internal tools and public project evidence.
 - `/services/business-automation/`: connected workflows, data handoffs and operational automation.
 
-The pages use `assets/css/service-pages.css`, the existing fonts and palette, and the same chat, email and booking destinations. Content and navigation work without JavaScript. Only the homepage loads the spatial artwork and sound scripts. Preserve the homepage's five-scene structure when adding links or text.
+The pages use `assets/css/service-pages.css` for structure and `assets/css/refresh.css` for the look. Each has its own simple hero illustration, and the same chat, email and booking destinations. Content and navigation work without JavaScript. Only the homepage loads the spatial artwork and sound scripts. Preserve the homepage's five-scene structure when adding links or text.
 
 Every indexable page has its own title, description, canonical URL and social metadata. JSON-LD identifies the same Organization and WebSite across pages; service pages add Service, WebPage and visible BreadcrumbList information. Wekiwa Springs is the business locality and Longwood is a service area. Organization markup is deliberate: there is no verified public street address to supply for Google's LocalBusiness rich-result requirements. Do not add invented addresses, phone numbers, ratings, reviews or certifications. FAQ answers are visible HTML, without a promise of FAQ rich results.
 

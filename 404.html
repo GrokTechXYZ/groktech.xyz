@@ -5,38 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | GrokTech</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f7f6f1">
+  <meta name="theme-color" content="#10212f">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/assets/favicon.svg?v=ba9955208578" type="image/svg+xml">
   <style>
     @font-face { font-family:Archivo; src:url('/assets/fonts/archivo-var.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
     @font-face { font-family:Instrument; src:url('/assets/fonts/instrument-serif-italic.woff2') format('woff2'); font-style:italic; font-display:swap; }
     * { box-sizing:border-box; }
-    body { margin:0; min-height:100svh; padding:clamp(24px,5vw,80px); display:flex; flex-direction:column; background:radial-gradient(ellipse at 82% 20%,#d2e4f6b0,transparent 56%),radial-gradient(ellipse at 12% 76%,#f4e3c6a0,transparent 52%),#f7f6f1; color:#23343c; font-family:Archivo,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
-    header { display:flex; align-items:center; justify-content:space-between; padding-bottom:25px; border-bottom:1px solid #355f9536; }
+    body { margin:0; min-height:100svh; padding:clamp(24px,5vw,80px); display:flex; flex-direction:column; background:radial-gradient(ellipse at 86% 30%,#265a9c99,transparent 60%),#10212f; color:#fff; font-family:Archivo,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+    header { display:flex; align-items:center; justify-content:space-between; padding-bottom:25px; border-bottom:1px solid #a9ccf536; }
     header .wordmark { width:165px; height:auto; }
     .wordmark { display:block; fill:currentColor; }
     .direction-arrow { display:block; width:1em; height:1em; transition:transform .35s cubic-bezier(.22,.75,.2,1); }
-    header span { font-size:11px; letter-spacing:.12em; color:#875e29; }
+    header span { font-size:14px; letter-spacing:0; color:#e9b862; }
     main { width:100%; max-width:1100px; margin:auto; padding:60px 0; }
-    h1 { font-size:clamp(56px,8vw,112px); font-weight:400; line-height:.97; letter-spacing:-.06em; margin:0; }
-    em { color:#355f95; font-family:Instrument,Georgia,serif; font-weight:400; }
-    p { max-width:440px; margin:28px 0; line-height:1.7; color:#53636d; font-size:17px; }
+    h1 { font-size:clamp(56px,8vw,112px); font-weight:560; line-height:.97; letter-spacing:-.045em; margin:0; }
+    em { color:#a9ccf5; font-family:Instrument,Georgia,serif; font-weight:400; }
+    p { max-width:440px; margin:28px 0; line-height:1.7; color:#c3d1dd; font-size:17px; }
     a { color:inherit; text-decoration:none; }
     .actions { display:flex; flex-wrap:wrap; align-items:center; gap:18px 34px; }
-    .back { display:inline-flex; align-items:center; gap:26px; min-height:50px; padding:12px 22px; background:linear-gradient(135deg,#355f95,#2563b0); color:#fff; border-radius:2px; font-size:14px; transition:transform .35s cubic-bezier(.22,.75,.2,1),box-shadow .35s; }
-    .back:hover { transform:translateY(-2px); box-shadow:0 10px 28px #2563b034; }
+    .back { display:inline-flex; align-items:center; gap:26px; min-height:50px; padding:12px 22px; background:#e9b862; color:#10212f; border-radius:12px; font-size:15px; font-weight:600; transition:transform .35s cubic-bezier(.22,.75,.2,1),box-shadow .35s; }
+    .back:hover { transform:translateY(-2px); background:#f5cc83; }
     .back:hover .direction-arrow { transform:translate(3px,-3px); }
-    .quick-links { display:flex; flex-wrap:wrap; gap:10px 24px; font-size:14px; color:#355f95; }
-    .quick-links a { padding-block:10px; border-bottom:1px solid #875e2966; transition:color .25s; }
-    .quick-links a:hover { color:#875e29; }
-    a:focus-visible { outline:2px solid #875e29; outline-offset:6px; }
+    .quick-links { display:flex; flex-wrap:wrap; gap:10px 24px; font-size:14px; color:#a9ccf5; }
+    .quick-links a { padding-block:10px; border-bottom:1px solid #e9b86266; transition:color .25s; }
+    .quick-links a:hover { color:#e9b862; }
+    a:focus-visible { outline:2px solid #e9b862; outline-offset:6px; }
     .ribbon { width:100%; height:clamp(80px,13vw,170px); margin:34px 0 0; overflow:visible; }
     .ribbon-broken, .ribbon-aligned { transition:opacity .55s cubic-bezier(.22,.75,.2,1), transform .65s cubic-bezier(.22,.75,.2,1); transform-origin:550px 85px; }
     .ribbon-aligned { opacity:0; }
     main:has(.back:hover) .ribbon-broken, main:has(.back:focus-visible) .ribbon-broken { opacity:0; transform:translateY(-18px) rotate(-10deg); }
     main:has(.back:hover) .ribbon-aligned, main:has(.back:focus-visible) .ribbon-aligned { opacity:1; }
-    footer { display:flex; justify-content:space-between; gap:24px; border-top:1px solid #355f9536; padding-top:22px; font-size:12px; color:#53636d; }
+    footer { display:flex; justify-content:space-between; gap:24px; border-top:1px solid #a9ccf536; padding-top:22px; font-size:12px; color:#c3d1dd; }
     @media(prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none!important; } }
     @media(max-width:500px) { header .wordmark { width:140px; } header span { font-size:9px; } main { padding:48px 0; } footer { flex-direction:column; gap:12px; } }
   </style>
@@ -57,13 +57,13 @@
       <path d="M0 40H1100M0 130H1100" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1"/>
       <g class="ribbon-broken">
         <path d="M0 85H490L600 130H1100" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/>
-        <path d="M490 130 600 85" fill="none" stroke="#355f95" stroke-width="2.2"/>
-        <circle cx="490" cy="130" r="4" fill="#f7f6f1" stroke="#355f95" stroke-width="1.4"/>
-        <circle cx="600" cy="85" r="4" fill="#875e29"/>
+        <path d="M490 130 600 85" fill="none" stroke="#a9ccf5" stroke-width="2.2"/>
+        <circle cx="490" cy="130" r="4" fill="#10212f" stroke="#a9ccf5" stroke-width="1.4"/>
+        <circle cx="600" cy="85" r="4" fill="#e9b862"/>
       </g>
       <g class="ribbon-aligned">
-        <path d="M0 85H1100" fill="none" stroke="#2563b0" stroke-width="2.2"/>
-        <circle cx="550" cy="85" r="5" fill="#b67d2d"/>
+        <path d="M0 85H1100" fill="none" stroke="#a9ccf5" stroke-width="2.2"/>
+        <circle cx="550" cy="85" r="5" fill="#e9b862"/>
       </g>
     </svg>
   </main>
