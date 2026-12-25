@@ -14,6 +14,8 @@ The bright ivory, slate, blue and champagne palette, typography and business det
 
 Sound remains optional and off on load. The existing original synthesized chords are enabled only by an explicit click and stop when the tab is hidden. The artwork does not require sound.
 
+The hero also carries a labeled example picture of the product: files, server and answers inside a boundary the client controls. The offer sits in one dark panel after the three traps, with package prices and a path whose day 0 is hardware delivery. Keep its prices and package details aligned with the sovereign AI page.
+
 ## Deployment and preview
 
 GitHub Pages serves this buildless site from the repository root on `main`, with the custom domain `groktech.xyz` and HTTPS enforced.
