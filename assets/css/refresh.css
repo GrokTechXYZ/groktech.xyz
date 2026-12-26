@@ -52,7 +52,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--g
 
 /* Homepage opening */
 .hero{padding-top:112px}
-.hero h1{font-size:clamp(70px,7.5vw,136px);line-height:.93}
+.hero h1{font-size:clamp(66px,6.7vw,128px);line-height:.93}
 .hero-overline,.hero-edition,.hero-foot{color:#b9c8d5}
 .hero-overline{justify-content:flex-start;gap:34px}
 .hero-overline .hero-edition{margin:0}
@@ -423,3 +423,76 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--g
   .grok-entry .grok-meaning,.grok-entry .grok-history{margin-top:6px}
   .perception-lens-wrap{bottom:48px}
 }
+
+/* One main action, with everything else set quietly beside it. */
+.hero h1>.quiet-beat{margin:.32em 0 0 .1em;font:italic .4em/1 Instrument,Georgia,serif;letter-spacing:-.02em;color:#c9d9e8}
+.quiet-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+.quiet-links>a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#d3dee8;text-decoration:underline;text-decoration-color:#ffffff4d;text-underline-offset:6px}
+.quiet-links>a:hover{color:var(--amber);text-decoration-color:currentColor}
+.hero-actions,.service-actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 28px;max-width:none}
+.boundary-caption{margin:0 0 10px;font:italic 23px/1.2 Instrument,Georgia,serif;color:#fff;text-align:center}
+.experience-ready .boundary-caption{position:fixed;z-index:2;top:0;left:0;margin:0;padding:7px 18px;border-radius:99px;background:#17395ff0;white-space:nowrap;pointer-events:none;opacity:0}
+
+.around-list{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.around-list h4{margin:0 0 6px;font-size:19px;font-weight:600}
+.around-list p{font-size:16px}
+
+/* Renting beside owning, with the real numbers. */
+.rent-own{margin-top:100px}
+.rent-head{display:grid;grid-template-columns:1.3fr 1fr;gap:8%;align-items:end}
+.rent-head h3{font-size:clamp(34px,4vw,64px);font-weight:430;line-height:1.04;letter-spacing:-.055em}
+.rent-head h3 em{color:var(--blue)}
+.rent-head p{font-size:17px;color:var(--muted)}
+.rent-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.rent-card{padding:30px;border:2px dashed #14324b3d;border-radius:var(--radius)}
+.rent-card.is-own{border:2px solid var(--blue);background:#fff}
+.rent-card p{font-size:16px;color:var(--muted)}
+.rent-card .rent-label{font-weight:600;color:var(--ink)}
+.rent-card .rent-price{margin:10px 0 12px;font-size:clamp(30px,3.3vw,50px);font-weight:560;line-height:1.1;letter-spacing:-.045em;color:var(--ink)}
+.rent-card.is-own .rent-price{color:var(--blue)}
+.rent-price small{font-size:.4em;font-weight:500;letter-spacing:0}
+.rent-source{margin-top:14px;font-size:14px;color:var(--muted)}
+.rent-source a{text-decoration:underline;text-underline-offset:3px}
+
+.bonus-stack,.founding{margin-top:34px}
+:is(.bonus-stack,.founding) :is(h3,h4){margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.bonus-stack ul{list-style:none;margin:16px 0 0;padding:0}
+.bonus-stack li{display:grid;grid-template-columns:minmax(170px,.5fr) 1fr auto;gap:6px 24px;align-items:baseline;padding:15px 0;border-top:1px solid #14324b24;font-size:16px;line-height:1.55}
+.bonus-stack b{font-weight:600;color:var(--gold);white-space:nowrap}
+#main .bonus-stack .bonus-total{padding-top:15px;border-top:1px solid #14324b24;font-size:17px;font-weight:600;color:inherit}
+.founding{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.founding>div{padding:26px;border-radius:var(--radius);background:var(--mist)}
+#main .founding p{margin-top:8px;font-size:16px;line-height:1.6}
+.offer-panel :is(.bonus-stack,.founding) h4{color:#fff}
+.offer-panel .bonus-stack li,#main .offer-panel .bonus-stack .bonus-total{border-color:#ffffff2e;color:#d3dee8}
+.offer-panel .bonus-stack strong{color:#fff}
+.offer-panel .bonus-stack b,#main .offer-panel .bonus-stack .bonus-total{color:var(--amber)}
+.offer-panel .founding>div{background:#ffffff14}
+#main .offer-panel .founding p{color:#d3dee8}
+#main .offer-panel .offer-promise{max-width:620px;margin-top:18px;padding-left:18px;border-left:3px solid var(--amber);font-size:19px;line-height:1.5;color:#fff}
+.copy-navy p+p{margin-top:16px;color:#fff!important}
+.service-copy>.copy-wide>.rent-own{margin-top:26px}
+
+/* Public work stays as proof and gives way to the invitation. */
+.projects.is-compact{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;padding-block:96px}
+.is-compact>.scene-kicker,.is-compact>.work-heading{grid-column:1/-1}
+.is-compact .work-heading{margin-block:28px 40px}
+.is-compact .project-entry{display:block;margin:0}
+.is-compact .project-meta{padding:26px 0 0}
+.is-compact .project-number{display:none}
+.is-compact .project-meta h3{font-size:28px}
+.is-compact .project-meta>p:not(.eyebrow){font-size:16px}
+@media(min-width:1001px){.hero-composition{padding-top:30px}.hero-aside{margin-top:20px}.hero-actions,.hero .chat-thought{margin-top:16px}}
+@media(max-width:760px){
+  .hero-actions .quiet-links{width:100%}
+  .around-list,.rent-head,.rent-grid,.founding,.projects.is-compact{grid-template-columns:1fr}
+  .rent-own{margin-top:64px}
+  .rent-head{gap:16px}
+  .bonus-stack li{grid-template-columns:1fr auto}
+  .bonus-stack li span{grid-row:2;grid-column:1/-1}
+  .projects.is-compact{gap:44px;padding-block:76px}
+  .is-compact .work-heading{margin-block:20px 0}
+  .experience-ready .boundary-caption{font-size:19px;padding:5px 14px}
+}
+@media(max-height:800px) and (min-width:1001px){.hero h1{font-size:min(6.6vw,10.4vh)}.hero h1>.quiet-beat{margin-top:.2em}}
+@media(forced-colors:active){.rent-card,.founding>div{border:1px solid CanvasText}}
