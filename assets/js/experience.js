@@ -35,6 +35,7 @@
   const closingCard = closing?.querySelector('.conversation-note');
   const layerTags = [...document.querySelectorAll('.layer-labels span')];
   const lensButtons = [...document.querySelectorAll('[data-lens]')];
+  const caption = document.querySelector('.boundary-caption');
   const alignedHeading = perception?.querySelector('h2');
 
   // How the frame looks at each step. Positions are worked out from the page.
@@ -382,9 +383,16 @@
       tag.style.transform = `translate(${p.x.toFixed(1)}px,${(p.y + (mobile ? -20 : pose.band * .3)).toFixed(1)}px) translate(-50%,-50%)`;
     });
   }
+  // The caption rests on the lower edge of the finished frame.
+  function drawCaption() {
+    if (!caption) return;
+    const show = pose && scene === 'story' && !pose.solid ? clamp((pose.gather - .85) / .15) * clamp(1 - apart() * 12) : 0;
+    caption.style.opacity = show.toFixed(3);
+    if (show) { const p = project(0, pose.hy - pose.band / 2, 0); caption.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,-50%)`; }
+  }
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    if (!pose) { layerTags.forEach(tag => { tag.style.opacity = 0; }); return; }
+    if (!pose) { layerTags.forEach(tag => { tag.style.opacity = 0; }); drawCaption(); return; }
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.globalCompositeOperation = 'lighter';
     aim();
@@ -399,6 +407,7 @@
     }
     ctx.globalCompositeOperation = 'source-over';
     drawLabels();
+    drawCaption();
     if (!root.classList.contains('experience-ready')) root.classList.add('experience-ready');
   }
 
