@@ -4,13 +4,19 @@ A continuous spatial experience for an independent, hands-on technologist. The p
 
 ## Design
 
-Parallax shows how a change of perspective makes relationships visible. Three translucent architectural apertures hold fine engraved contours. The opening presents them obliquely, as separate depths. Each depth contains only one third of an engraved frame and a separate fragment of a signal. At Perception the camera squares to the work, the engravings complete the frame and the separated signal endpoints align into one unbroken route. Practice separates the same planes into a working stack. At Work the same aperture widens to the measured bounds of each real project window, trading abstraction for evidence. It then reopens as a warm frame beside the invitation.
+Parallax shows how a change of perspective makes relationships visible. The opening presents three apertures obliquely, as separate depths, each with a third of the frame and a fragment of the signal. At Perception they square up, the frame completes and the signal becomes one unbroken line. Real project windows are framed the same way, with offset layers that slide into one. The frame returns warm beside the invitation.
 
-When the planes align at Perception, the grok definition (1961 Heinlein, 2021 GrokTech) resolves under the copy and stays. Without the canvas, paused motion or reduced motion, it is plain visible text. In the Practice stack the planes carry real-text labels (hardware, network, software) when they fit beside the service list; sovereign AI, deployment, training and ongoing care light all three. The service-to-layer mapping uses stable IDs so changes in order preserve the intended emphasis.
+When the planes align at Perception, the grok definition (1961 Heinlein, 2021 GrokTech) resolves under the copy and stays. Without the canvas, with paused motion or with reduced motion, it is plain visible text. While the planes are apart they carry their names: hardware, network, software.
 
 Transitions have explicit thresholds near section boundaries. Long reading sections hold a composed state. A single object carries across every scene rather than replacing one decorative effect with another. The same rounded aperture opens into the actual project previews. Focusing or hovering a service softly emphasizes its corresponding hardware, network or software plane. Native scrolling controls the camera. Fine-pointer movement introduces a slight change of viewpoint, then all drawing stops when settled. No scroll capture, timeline, autoplay loop or required interaction.
 
-The bright ivory, slate, blue and champagne palette, typography and business details stay consistent with the published site. The canvas stays beneath readable content. A matching SVG aperture remains when JavaScript or canvas is unavailable. A persistent manual pause and OS reduced motion replace the moving canvas with a quiet static engraving, so a project-bound frame cannot remain over unrelated copy. Re-enabling motion refreshes layout measurements before revealing the canvas. Resizing and disclosures also refresh section measurements.
+The visual system lives in `assets/css/refresh.css`, loaded last. One continuous navy backdrop sits behind every page. Dark scenes are windows onto it and light sections cover it. Amber marks the main action.
+
+One object, drawn by `assets/js/experience.js`, tells the story of the site. Three planes (hardware, network, software) each carry a third of the same frame and a third of the same line. Loose sparks and small pages are the client's own files. In Perception, scrolling moves the planes through Detail, Relationship and Whole. At Whole the frame closes around the files. Anything inside that touches the frame turns back, and the frame lights where it was touched. A press inside scatters everything, and the frame catches all of it. The same frame surrounds the product picture, each service illustration and the conversation card.
+
+Headings arrive as three offset layers and settle into one. In Perception the heading follows the planes exactly. A light runs once around an example answer or a new blueprint.
+
+The canvas stops drawing when a light section covers it, and slower machines get fewer lines and sparks. Pause motion holds the picture still while scrolling still changes the view. Reduced motion shows the finished frame, without pinned scrolling, and the three view buttons switch between still pictures.
 
 Sound remains optional and off on load. The existing original synthesized chords are enabled only by an explicit click and stop when the tab is hidden. The artwork does not require sound.
 
@@ -64,7 +70,7 @@ The homepage and service navigation connect five static pages, all editable dire
 - `/services/software-integrations/`: custom software, APIs, internal tools and public project evidence.
 - `/services/business-automation/`: connected workflows, data handoffs and operational automation.
 
-The pages use `assets/css/service-pages.css`, the existing fonts and palette, and the same chat, email and booking destinations. Content and navigation work without JavaScript. Only the homepage loads the spatial artwork and sound scripts. Preserve the homepage's five-scene structure when adding links or text.
+The pages use `assets/css/service-pages.css` for structure and `assets/css/refresh.css` for the look. Each has its own simple hero illustration, and the same chat, email and booking destinations. Content and navigation work without JavaScript. Only the homepage loads the spatial artwork and sound scripts. Preserve the homepage's five-scene structure when adding links or text.
 
 Every indexable page has its own title, description, canonical URL and social metadata. JSON-LD identifies the same Organization and WebSite across pages; service pages add Service, WebPage and visible BreadcrumbList information. Wekiwa Springs is the business locality and Longwood is a service area. Organization markup is deliberate: there is no verified public street address to supply for Google's LocalBusiness rich-result requirements. Do not add invented addresses, phone numbers, ratings, reviews or certifications. FAQ answers are visible HTML, without a promise of FAQ rich results.
 

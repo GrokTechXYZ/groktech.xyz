@@ -126,7 +126,6 @@
       if (row.open) {
         animate(row.querySelector('.row-body'), [{ opacity: .2, transform: 'translateY(-7px)' }, { opacity: 1, transform: 'none' }], { duration: 480 });
         emitSound('tick');
-        window.grokExperience?.pulse?.();
       }
       requestScene();
       window.grokExperience?.refresh?.();
@@ -158,6 +157,17 @@
       observer.unobserve(entry.target);
     }), { threshold: .1, rootMargin: '0px 0px -4% 0px' });
     revealTargets.forEach(el => { if (!el.classList.contains('is-revealed')) observer.observe(el); });
+  }
+
+  // Headings arrive as three offset layers and settle into one, like the planes behind them.
+  const layered = [...document.querySelectorAll('h1,h2,.playground-head h3,.obstacle-head h3,.blueprint-head h3,.offer-block h3,.local-introduction h3,.conversation-note h3')].filter(el => !el.closest('.perception'));
+  if (typeof IntersectionObserver === 'function') {
+    const settle = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      settle.unobserve(entry.target);
+      requestAnimationFrame(() => entry.target.classList.add('is-one'));
+    }), { threshold: .35, rootMargin: '0px 0px -10% 0px' });
+    layered.forEach(el => { el.classList.add('is-layered'); settle.observe(el); });
   }
 
   // Gentle count-in for verified credibility metrics (21 years, 99.99%).
@@ -207,9 +217,6 @@
       });
       if (userInitiated) {
         emitSound('tick');
-        const layerSpec = (tab.dataset.layers || '').split(',').filter(Boolean).map(Number);
-        if (layerSpec.length) window.grokExperience?.highlight?.(layerSpec);
-        window.grokExperience?.pulse?.();
       }
     };
     tabs.forEach((tab, index) => {
@@ -227,7 +234,6 @@
         }
       });
     });
-    playground.addEventListener('pointerleave', () => window.grokExperience?.highlight?.([]));
   });
 
   // Interactive Free Private AI Blueprint Builder (zero-obligation software lead magnet).
@@ -334,8 +340,8 @@
       }
       if (userTriggered) {
         emitSound('tick');
-        window.grokExperience?.highlight?.(data.layers);
-        window.grokExperience?.pulse?.();
+        const result = builder.querySelector('.bp-result');
+        if (result) { result.classList.remove('is-tracing'); void result.offsetWidth; result.classList.add('is-tracing'); }
         const card = builder.querySelector('.bp-result');
         if (card) animate(card, [{ opacity: .65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 320 });
       }
@@ -388,7 +394,6 @@
       });
     }
 
-    builder.addEventListener('pointerleave', () => window.grokExperience?.highlight?.([]));
     render(false);
   });
 
