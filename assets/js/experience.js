@@ -388,7 +388,7 @@
     if (!caption) return;
     const show = pose && scene === 'story' && !pose.solid ? clamp((pose.gather - .85) / .15) * clamp(1 - apart() * 12) : 0;
     caption.style.opacity = show.toFixed(3);
-    if (show) { const p = project(0, pose.hy - pose.band / 2, 0); caption.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,-50%)`; }
+    if (show) { const p = project(0, mobile ? pose.hy - pose.band + 8 : pose.hy - 4, 0); caption.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,${mobile ? 0 : -100}%)`; }
   }
   function draw() {
     ctx.clearRect(0, 0, width, height);
