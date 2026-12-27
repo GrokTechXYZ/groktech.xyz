@@ -38,7 +38,7 @@ The owner is based in Wekiwa Springs, Central Florida, and wants to reach client
 
 The proof line retains owner-confirmed 21 years in IT, historical 99.99% uptime and experience meeting CMMC Level 2 and ISO 27001 requirements. These are not a future uptime guarantee or an independent certification claim.
 
-Tezos Systems was built for the community and is described as running nonstop since 2018 on the owner's word. Its image shows the Valley theme with resolved data. Tez Capital is a collaboration between Berry Studio and GrokTech, building and maintaining TezBake, TezPay, TezGov, TezWatch and TezSign, with documentation, support and communications since 2021. Public project images are snapshots, not live dashboards.
+Tezos Systems was built for the community and was started in 2026. The “no downtime since 2018” line describes the Tezos network, never tezos.systems. Its image shows the Valley theme with resolved data. Tez Capital is a collaboration between Berry Studio and GrokTech, building and maintaining TezBake, TezPay, TezGov, TezWatch and TezSign, with documentation, support and communications since 2021. Public project images are snapshots, not live dashboards.
 
 The opening leads with “Your AI. Your hardware.”, a quiet “Your answers.” and “Someone local to call.” Its one main button books the free audit at https://calendly.com/groktech. The service page, blueprint and email sit beside it as quiet links. The closing note, “The next line is yours,” points to the same smiling launcher. Optional clipboard controls announce success or select the email when automatic copy fails. Service details remain native, keyboard-accessible disclosures with direct hash links.
 
