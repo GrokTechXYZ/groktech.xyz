@@ -117,8 +117,11 @@
   // Direct service hash links & accordion polish.
   const openHash = () => {
     if (!location.hash.startsWith('#service-')) return;
-    const row = document.getElementById(location.hash.slice(1));
-    if (row?.matches('details')) row.open = true;
+    const target = document.getElementById(location.hash.slice(1));
+    const row = target?.closest('details');
+    if (!row) return;
+    row.open = true;
+    if (target !== row) requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
   };
   openHash(); addEventListener('hashchange', openHash);
   document.querySelectorAll('.index-row').forEach(row => {
