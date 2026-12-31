@@ -72,6 +72,8 @@ The homepage and service navigation connect five static pages, all editable dire
 - `/services/software-integrations/`: custom software, APIs, internal tools and public project evidence.
 - `/services/business-automation/`: connected workflows, data handoffs and operational automation.
 
+The case study at `/work/tezos-systems/` is linked from the homepage project entry. Its counts come from the public tezos.systems repository at commit 149d828 on December 30, 2026: 1,901 commits, 717 of them by the automation account, 100 scheduled workflow starts a day, 137 browser suites and 27 that can block a release. Recount them together or leave the dated note. It gives no uptime figure because there is no independent record of one, and it must not be used as evidence for the 99.99% line.
+
 The pages use `assets/css/service-pages.css` for structure and `assets/css/refresh.css` for the look. Each has its own simple hero illustration, and the same chat, email and booking destinations. Content and navigation work without JavaScript. Only the homepage loads the spatial artwork and sound scripts. Preserve the homepage's five-scene structure when adding links or text.
 
 Every indexable page has its own title, description, canonical URL and social metadata. JSON-LD identifies the same Organization and WebSite across pages; service pages add Service, WebPage and visible BreadcrumbList information. Wekiwa Springs is the business locality and Longwood is a service area. Organization markup is deliberate: there is no verified public street address to supply for Google's LocalBusiness rich-result requirements. Do not add invented addresses, phone numbers, ratings, reviews or certifications. FAQ answers are visible HTML, without a promise of FAQ rich results.

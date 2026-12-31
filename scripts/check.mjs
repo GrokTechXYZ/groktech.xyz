@@ -78,6 +78,11 @@ for (const [name, html] of pages) {
     if (name !== 'index.html') {
       const breadcrumb = entities.find(entity => entity['@type'] === 'BreadcrumbList');
       assert(breadcrumb?.itemListElement?.at(-1)?.item === url, `${name}: breadcrumb destination mismatch`);
+      if (name.startsWith('work/')) {
+        const article = entities.find(entity => entity['@type'] === 'Article');
+        assert(article?.url === url && article?.author?.['@id'] === business?.['@id'], `${name}: case study identity mismatch`);
+        continue;
+      }
       const service = entities.find(entity => entity['@type'] === 'Service');
       assert(service?.url === url && service?.provider?.['@id'] === business?.['@id'], `${name}: service identity mismatch`);
     }
